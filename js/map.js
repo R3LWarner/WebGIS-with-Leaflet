@@ -1,4 +1,4 @@
-// map_withCode.js
+// map.js
 // Loads OSM data and displays toilets, waterways, water, and city boundary using Leaflet
 
 // ============================================
@@ -7,7 +7,7 @@
 
 // Create a Leaflet map in the "map" div
 // setView([lat, lon], zoom)
-const map = L.map('map').setView([32.2226, -110.9747], 12);
+const map = L.map('map').setView([44.0806, -103.2280], 12);
 
 
 // ============================================
