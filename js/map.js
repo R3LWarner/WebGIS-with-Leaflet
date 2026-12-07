@@ -88,7 +88,7 @@ fetch('data/rapid_city_waterways.geojson')
       // Style lines
       style: function(feature) {
         return {
-          color: '#003cff',
+          color: '#00b7ff',
           weight: 3
         };
       },
@@ -188,21 +188,21 @@ legend.onAdd = function(map) {
     <h4>Map Legend</h4>
 
     <div>
-      <span style="background: #ffffff; border: 1px solid #000000;
+      <span style="background: #ffffff; border: 3px solid #000000;
       border-radius: 50%; width: 10px; height: 10px;
       display: inline-block; margin-right: 8px;"></span>
       Toilets
     </div>
 
     <div>
-      <span style="background: #003cff; width: 20px;
+      <span style="background: #00b7ff; width: 20px;
       height: 3px; display: inline-block;
       margin-right: 8px; vertical-align: middle;"></span>
       Waterways
     </div>
 
     <div>
-      <span style="background: #776eea; width: 20px;
+      <span style="background: #776eea; border: 2px solid #1100ff;width: 20px;
       height: 12px; display: inline-block;
       margin-right: 8px; vertical-align: middle;
       opacity: 0.6;"></span>
