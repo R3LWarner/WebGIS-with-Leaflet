@@ -62,9 +62,9 @@ fetch('data/rapid_city_toilets.geojson')
       pointToLayer: function(feature, latlng) {
         return L.circleMarker(latlng, {
           radius: 6,
-          fillColor: '#282828',
-          color: '#ffffff',
-          weight: 1,
+          fillColor: '#ffffff',
+          color: '#000000',
+          weight: 3,
           fillOpacity: 0.9
         });
       },
@@ -94,10 +94,15 @@ fetch('data/rapid_city_waterways.geojson')
       },
 
       // Add tooltips
-      onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Waterway';
-        layer.bindTooltip(`<strong>${name}</strong>`);
-      }
+        onEachFeature: function(feature, layer) {
+          const name = feature.properties.name || 'Unnamed';
+          const fclass = feature.properties.fclass || 'Unknown';
+
+  layer.bindTooltip(
+    `<strong>Name:</strong> ${name}<br>
+     <strong>Feature Class:</strong> ${fclass}`
+  );
+}
 
     }).addTo(lineLayer);
 
@@ -127,17 +132,23 @@ fetch('data/rapid_city_waterways.geojson')
       // Add popups
         onEachFeature: function(feature, layer) {
             console.log(feature.properties);
-            layer.bindTooltip('Waterway');
-      })
-      .addTo(polygonLayer)
-      .getBounds()
+            const name = feature.properties.name || 'Unnamed';
+            const fclass = feature.properties.fclass || 'Unknown';
+
+            layer.bindTooltip(
+                `<strong>Name:</strong> ${name}<br>
+                 <strong>Feature Class:</strong> ${fclass}`
+            );
+        }
+    }).addTo(polygonLayer)
+    .getBounds()
     );
 
   })
   .catch(err => console.error('Error loading water:', err));
 
 // ============================================
-// Step 7: Load polygon data (Boundary)
+// Step 8: Load polygon data (Boundary)
 // ============================================
 
 fetch('data/rapid_city.geojson')
@@ -161,3 +172,52 @@ fetch('data/rapid_city.geojson')
 
   })
   .catch(err => console.error('Error loading boundary:', err));
+
+// ============================================
+// Step 9: Add map legend
+// ============================================
+
+
+const legend = L.control({ position: 'bottomright' });
+
+legend.onAdd = function(map) {
+
+  const div = L.DomUtil.create('div', 'legend');
+
+  div.innerHTML = `
+    <h4>Map Legend</h4>
+
+    <div>
+      <span style="background: #ffffff; border: 1px solid #000000;
+      border-radius: 50%; width: 10px; height: 10px;
+      display: inline-block; margin-right: 8px;"></span>
+      Toilets
+    </div>
+
+    <div>
+      <span style="background: #003cff; width: 20px;
+      height: 3px; display: inline-block;
+      margin-right: 8px; vertical-align: middle;"></span>
+      Waterways
+    </div>
+
+    <div>
+      <span style="background: #776eea; width: 20px;
+      height: 12px; display: inline-block;
+      margin-right: 8px; vertical-align: middle;
+      opacity: 0.6;"></span>
+      Water
+    </div>
+
+    <div>
+      <span style="background: #d81cc2; width: 20px;
+      height: 3px; display: inline-block;
+      margin-right: 8px; vertical-align: middle;"></span>
+      Rapid City Boundary
+    </div>
+  `;
+
+  return div;
+};
+
+legend.addTo(map);

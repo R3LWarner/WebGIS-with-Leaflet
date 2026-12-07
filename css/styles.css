@@ -50,3 +50,22 @@ p {
   width: 100%;
   height: calc(100vh - 90px); /* 50 header + 40 footer */
 }
+
+/* ============================================
+   Map Legend
+   ============================================ */
+
+.legend {
+  background: white;
+  color: black;
+  padding: 10px 14px;
+  border-radius: 5px;
+  line-height: 1.8;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+}
+
+.legend h4 {
+  color: black;
+  margin: 0 0 5px 0;
+  font-size: 15px;
+}
