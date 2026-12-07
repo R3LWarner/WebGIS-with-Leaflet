@@ -92,11 +92,19 @@ fetch('data/rapid_city_waterways.geojson')
           weight: 3
         };
       },
-      // Add popups
+      // Display attributes when hovering over lines
       onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Waterways';
-        layer.bindPopup(`<strong>${name}</strong>`);
-      }      
+
+        let properties = feature.properties;
+
+        let popupContent = '';
+
+        for (let key in properties) {
+          popupContent += `<strong>${key}:</strong> ${properties[key]}<br>`;
+        }
+
+        layer.bindTooltip(popupContent);
+      }  
     }).addTo(lineLayer);
 
   })
@@ -122,6 +130,11 @@ fetch('data/rapid_city_waterways.geojson')
             fillOpacity: 0.75
           };
         }
+      },
+      // Add popups
+      onEachFeature: function(feature, layer) {
+        const name = feature.properties.name || 'Water';
+        layer.bindPopup(`<strong>${name}</strong>`);
       })
       .addTo(polygonLayer)
       .getBounds()
