@@ -4,20 +4,21 @@ Repository for building an interactive web mapping application using HTML, CSS, 
 ## Repository Structure
     .
     ├── data/
-    │   ├── your_point_layer.geojson
-    │   ├── your_line_layer.geojson
-    │   └── your_polygon_layer.geojson
+    │   ├── rapid_city_toilets.geojson
+    │   ├── rapid_city_waterways.geojson
+    │   ├── rapid_city_water.geojson    
+    │   └── rapid_city.geojson
     ├── js/
-    │   └── your_js_file.js
+    │   └── map.js
     ├── css/
-    │   └── your_css_file.css
+    │   └── styles.css
     ├── index.html
     ├── package.json
     ├── package-lock.json
     ├── .gitignore
     └── README.md
 
-## Notes
+## Notes/Completed
 - Replace the placeholder filenames in `data/`, `js/`, and `css/` with your own files.
 - All GeoJSON datasets must be in WGS84 (EPSG:4326) and placed in the `data/` folder.
 - Run `npm install` to install dependencies and `npm start` to launch the local development server.
