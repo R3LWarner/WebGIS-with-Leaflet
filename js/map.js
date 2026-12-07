@@ -62,7 +62,7 @@ fetch('data/rapid_city_toilets.geojson')
       pointToLayer: function(feature, latlng) {
         return L.circleMarker(latlng, {
           radius: 6,
-          fillColor: '#d95f02',
+          fillColor: '#282828',
           color: '#ffffff',
           weight: 1,
           fillOpacity: 0.9
@@ -88,15 +88,17 @@ fetch('data/rapid_city_waterways.geojson')
       // Style lines
       style: function(feature) {
         return {
-          color: '#1b9e77',
+          color: '#003cff',
           weight: 3
         };
       },
+
       // Add tooltips
-    onEachFeature: function(feature, layer) {
-      const name = feature.properties.name || 'Waterway';
-      layer.bindTooltip(`<strong>${name}</strong>`);
-    }  
+      onEachFeature: function(feature, layer) {
+        const name = feature.properties.name || 'Waterway';
+        layer.bindTooltip(`<strong>${name}</strong>`);
+      }
+
     }).addTo(lineLayer);
 
   })
@@ -116,17 +118,16 @@ fetch('data/rapid_city_waterways.geojson')
       L.geoJSON(data, {
         style: function() {
           return {
-            color: '#2315e5',
-            weight: 3,
-            fill: '#2315e5',
-            fillOpacity: 0.75
+            color: '#1100ff',
+            weight: 2,
+            fill: '#776eea',
+            fillOpacity: 0.25
           };
-        }
-      },
+        },
       // Add popups
-      onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Water';
-        layer.bindPopup(`<strong>${name}</strong>`);
+        onEachFeature: function(feature, layer) {
+            console.log(feature.properties);
+            layer.bindTooltip('Waterway');
       })
       .addTo(polygonLayer)
       .getBounds()
@@ -148,7 +149,7 @@ fetch('data/rapid_city.geojson')
       L.geoJSON(data, {
         style: function() {
           return {
-            color: '#7570b3',
+            color: '#d81cc2',
             weight: 3,
             fill: false
           };
