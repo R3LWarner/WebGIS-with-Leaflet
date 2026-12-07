@@ -69,11 +69,7 @@ fetch('data/rapid_city_toilets.geojson')
         });
       },
 
-      // Add popups
-      onEachFeature: function(feature, layer) {
-        const name = feature.properties.name || 'Toilets';
-        layer.bindPopup(`<strong>${name}</strong>`);
-      }
+
 
     }).addTo(pointLayer);
 
@@ -96,6 +92,11 @@ fetch('data/rapid_city_waterways.geojson')
           weight: 3
         };
       },
+      // Add popups
+      onEachFeature: function(feature, layer) {
+        const name = feature.properties.name || 'Waterways';
+        layer.bindPopup(`<strong>${name}</strong>`);
+      }      
     }).addTo(lineLayer);
 
   })
