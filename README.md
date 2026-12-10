@@ -43,7 +43,7 @@ You can explore the project files directly in this GitHub repository:
 
 - package.json – Project dependencies and available npm scripts.
 
-Live Web Map: [https://r3lwarner.github.io/gist604b-webgis-leaflet-fa26/](https://r3lwarner.github.io/gist604b-webgis-leaflet-fa26/)]
+Live Web Map: [https://r3lwarner.github.io/gist604b-webgis-leaflet-fa26/](https://r3lwarner.github.io/gist604b-webgis-leaflet-fa26/)
 
 The published application allows visitors to interact with the map, explore spatial layers, and view feature information through popups and layer controls.
 
